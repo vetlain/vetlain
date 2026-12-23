@@ -21,6 +21,7 @@ import { CONTACT_LIMITS, normalizeChileanPhone, validateContact } from '../lib/c
 import type { ContactErrors, ContactField } from '../lib/contact-validation'
 import { ServiceIcon } from '../site/service-icons'
 import { Reveal } from '../site/Reveal'
+import { CardImage } from '../site/CardImage'
 import {
   Glyph,
   PhoneGlyph,
@@ -367,12 +368,7 @@ function NewsCard({ item }: { item: News }) {
     <article className="group flex h-full flex-col border-2 border-neutral-200 bg-white transition-colors hover:border-vetlain-green">
       {img && (
         <div className="relative">
-          <img
-            src={img}
-            alt=""
-            loading="lazy"
-            className="aspect-[16/10] w-full bg-neutral-100 object-cover"
-          />
+          <CardImage src={img} className="aspect-[16/10] w-full" />
           {item.date && (
             <span className="absolute bottom-0 left-0 bg-vetlain-green-dark px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
               {formatDay(item.date)}
