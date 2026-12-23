@@ -7,8 +7,6 @@ import { useSiteContent } from '../lib/site-content'
 
 /* ── Constantes ───────────────────────────────────────────────────── */
 
-export const WHATSAPP = 'https://wa.me/56968302857'
-export const TEL_MOVIL = 'tel:+56968302857'
 // Prefijo de assets públicos (respeta el `base` de Vite). `?.` porque este
 // módulo también se importa desde el script de prerender (Node/tsx), donde
 // import.meta.env no existe.

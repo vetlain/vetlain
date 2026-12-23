@@ -15,7 +15,7 @@ type ContentMap = Record<string, unknown>
 const DEFAULTS: ContentMap = {
   'contact.phone': '+56 9 6830 2857',
   'contact.phone_fijo': '+56 2 2815 3975',
-  'contact.whatsapp': '56968302857',
+  'contact.whatsapp': '56932251245',
   'contact.email': 'vetlain@vetlain.cl',
   'contact.address': 'Juana Canales 987, Talagante',
   'contact.hours': 'Lun a Vie · 09:00 – 18:00',
@@ -81,13 +81,22 @@ export function useHomeContent(): HomeContent {
   return useMemo(() => buildHomeContent(map), [map])
 }
 
+/**
+ * Deja el WhatsApp del panel como lo exige wa.me: solo dígitos y con código de
+ * país. Acepta "+56 9 3225 1245", "56932251245" o "932251245".
+ */
+function waNumber(raw: string): string {
+  const digits = raw.replace(/\D/g, '')
+  return digits.length === 9 && digits.startsWith('9') ? `56${digits}` : digits
+}
+
 /** Acceso al contenido del sitio con helpers de contacto ya derivados. */
 export function useSiteContent() {
   const map = useContext(ContentCtx)
   return useMemo(() => {
     const str = (k: string) => (typeof map[k] === 'string' ? (map[k] as string) : '')
     const phone = str('contact.phone')
-    const whatsapp = str('contact.whatsapp')
+    const whatsapp = waNumber(str('contact.whatsapp')) || waNumber(DEFAULTS['contact.whatsapp'] as string)
     const socials = (['facebook', 'instagram', 'linkedin', 'youtube'] as const)
       .map((name) => ({ name, href: str(`social.${name}`) }))
       .filter((s) => s.href)
@@ -98,7 +107,7 @@ export function useSiteContent() {
       email: str('contact.email'),
       address: str('contact.address'),
       hours: str('contact.hours'),
-      whatsappUrl: whatsapp ? `https://wa.me/${whatsapp}` : 'https://wa.me/56968302857',
+      whatsappUrl: `https://wa.me/${whatsapp}`,
       telUrl: phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : 'tel:+56968302857',
       socials,
     }

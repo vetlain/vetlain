@@ -39,7 +39,7 @@ export async function runSeed({ overwrite = false }: { overwrite?: boolean } = {
   const content: { key: string; value: unknown; label: string; group: string }[] = [
     { key: 'contact.phone', value: '+56 9 6830 2857', label: 'Teléfono visible', group: 'contacto' },
     { key: 'contact.phone_fijo', value: '+56 2 2815 3975', label: 'Teléfono fijo', group: 'contacto' },
-    { key: 'contact.whatsapp', value: '56968302857', label: 'WhatsApp (solo números)', group: 'contacto' },
+    { key: 'contact.whatsapp', value: '56932251245', label: 'WhatsApp (solo números)', group: 'contacto' },
     { key: 'contact.email', value: 'vetlain@vetlain.cl', label: 'Email', group: 'contacto' },
     { key: 'contact.address', value: 'Juana Canales 987, Talagante', label: 'Dirección', group: 'contacto' },
     { key: 'contact.hours', value: 'Lun a Vie · 09:00 – 18:00', label: 'Horario de atención', group: 'contacto' },

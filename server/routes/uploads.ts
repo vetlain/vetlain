@@ -80,7 +80,11 @@ uploadsRouter.post(
         res.status(201).json({ url: blob.url })
       } catch (err) {
         console.error('[uploads] falló Vercel Blob:', err)
-        res.status(502).json({ error: 'No se pudo subir la imagen al almacenamiento.' })
+        // El motivo de Vercel Blob (token inválido, store suspendido o privado…)
+        // va en la respuesta: sin él, desde el panel no hay forma de saber qué
+        // configurar.
+        const detail = err instanceof Error && err.message ? ` (${err.message})` : ''
+        res.status(502).json({ error: `No se pudo subir la imagen al almacenamiento.${detail}` })
       }
       return
     }

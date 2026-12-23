@@ -22,7 +22,6 @@ import type { ContactErrors, ContactField } from '../lib/contact-validation'
 import { ServiceIcon } from '../site/service-icons'
 import { Reveal } from '../site/Reveal'
 import {
-  WHATSAPP,
   Glyph,
   PhoneGlyph,
   WhatsappGlyph,
@@ -510,6 +509,7 @@ function Steps({ steps }: { steps: HomeContent['steps'] }) {
 /* ── Urgency band ─────────────────────────────────────────────────── */
 
 function Urgency({ urgency }: { urgency: HomeContent['urgency'] }) {
+  const { whatsappUrl } = useSiteContent()
   return (
     <section className="bg-vetlain-green-dark">
       <Tape />
@@ -521,7 +521,7 @@ function Urgency({ urgency }: { urgency: HomeContent['urgency'] }) {
           <p className="mt-3 max-w-lg text-white/90">{urgency.text}</p>
         </div>
         <a
-          href={WHATSAPP}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex shrink-0 items-center justify-center gap-2 bg-vetlain-ink px-7 py-4 text-base font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-vetlain-ink"
